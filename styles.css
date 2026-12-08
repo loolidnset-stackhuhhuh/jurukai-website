@@ -964,6 +964,7 @@ main, footer, .navbar {
     width: calc(100% - 36px);
     min-height: 72px;
     height: 72px;
+    z-index: 50;
   }
 
   .menu-toggle {
