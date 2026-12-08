@@ -4,15 +4,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08090d">
-  <meta name="description" content="Jurukai is an all-in-one Discord bot for moderation, security, and community management.">
-  <title>Jurukai — Your New Discord Bot</title>
+  <meta name="theme-color" content="#090a0d">
+  <meta name="description" content="Jurukai is a Discord bot for moderation, server security, and community management.">
+  <title>Jurukai — Discord Bot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
 
-  <canvas id="particles"></canvas>
-  <div class="background-glow"></div>
+<body>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="background-glow" aria-hidden="true"></div>
 
   <header class="navbar">
     <a href="#home" class="logo">
@@ -20,108 +23,125 @@
       <span>jurukai</span>
     </a>
 
-    <nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="primaryNav" class="primary-nav">
       <a href="#features">Features</a>
       <a href="#commands">Commands</a>
       <a href="#security">Security</a>
-      <a href="#support">Support</a>
+      <a href="#faq">FAQ</a>
     </nav>
 
-    <a href="#commands" class="nav-button">Explore Jurukai <span>↗</span></a>
+    <a href="#commands" class="nav-button">Explore commands <span>↗</span></a>
   </header>
 
   <main>
     <section class="hero" id="home">
-      <div class="hero-badge">
-        <span class="status-dot"></span>
-        THE ALL-IN-ONE DISCORD BOT
+      <div class="hero-inner">
+        <div class="hero-badge">
+          <span class="status-dot"></span>
+          DISCORD MODERATION & SECURITY
+        </div>
+
+        <h1>Make your server<br><span>your own.</span></h1>
+
+        <p>
+          Meet Jurukai — powerful moderation, configurable Anti-Nuke
+          protection, and the tools you need to keep your community under control.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#features" class="button-primary">Discover Jurukai <span>↗</span></a>
+          <a href="#commands" class="button-secondary">Browse commands</a>
+        </div>
+
+        <div class="hero-note">
+          <span class="note-line"></span>
+          Built for communities that expect more
+          <span class="note-line"></span>
+        </div>
       </div>
 
-      <h1>
-        Your server.<br>
-        <span>Without limits.</span>
-      </h1>
-
-      <p>
-        Meet Jurukai. Powerful moderation, advanced server security,
-        and everything your community needs — all in one place.
-      </p>
-
-      <div class="hero-actions">
-        <a href="#features" class="button-primary">Discover Jurukai <span>→</span></a>
-        <a href="#commands" class="button-secondary">View commands</a>
-      </div>
-
-      <div class="hero-caption">
-        Built for communities that expect more.
-      </div>
-
-      <div class="hero-orbit orbit-one"></div>
-      <div class="hero-orbit orbit-two"></div>
+      <div class="hero-decoration hero-decoration-one"></div>
+      <div class="hero-decoration hero-decoration-two"></div>
     </section>
 
     <section class="trust-strip">
       <span>MODERATION</span>
-      <i>✦</i>
-      <span>SECURITY</span>
-      <i>✦</i>
-      <span>COMMUNITY</span>
-      <i>✦</i>
+      <i>✳</i>
+      <span>SERVER SECURITY</span>
+      <i>✳</i>
       <span>MANAGEMENT</span>
+      <i>✳</i>
+      <span>COMMUNITY</span>
     </section>
 
     <section class="content-section" id="features">
       <div class="section-intro">
-        <span class="eyebrow">BUILT FOR YOUR COMMUNITY</span>
-        <h2>Everything you need.<br><span>Nothing you don't.</span></h2>
+        <span class="eyebrow">TOOLS THAT WORK TOGETHER</span>
+        <h2>Everything your server needs.<br><span>All in one place.</span></h2>
         <p>
-          Keep your server organized, protected, and active
-          with tools designed to work together.
+          Less clutter, more control. Jurukai brings essential server
+          tools together in one streamlined bot.
         </p>
       </div>
 
       <div class="feature-grid">
-        <article class="feature-card feature-large">
-          <div class="card-art security-art">
-            <div class="orbit-ring"></div>
-            <div class="shield-symbol">◇</div>
-            <span class="art-label">SECURITY SYSTEM</span>
+        <article class="feature-card feature-wide">
+          <div class="feature-visual visual-security">
+            <div class="visual-orbit"></div>
+            <div class="visual-core">⌑</div>
+            <span class="visual-caption">JURUKAI SECURITY SYSTEM</span>
           </div>
-          <div class="feature-card-content">
+
+          <div class="feature-copy">
             <span class="eyebrow">01 / PROTECTION</span>
-            <h3>Advanced Anti-Nuke</h3>
+            <h3>Anti-Nuke protection</h3>
             <p>
-              Protect your server against destructive actions
-              with configurable thresholds, trusted users,
-              blacklists, and logging.
+              Protect your server from destructive activity with
+              configurable protections, thresholds, trusted users,
+              and security logging.
+            </p>
+            <a href="#security" class="text-link">Explore security <span>↗</span></a>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-visual visual-moderation">
+            <div class="mock-panel">
+              <div class="mock-panel-head"><span></span><span></span><span></span></div>
+              <div class="mock-row"></div>
+              <div class="mock-row short"></div>
+              <div class="mock-row"></div>
+            </div>
+          </div>
+
+          <div class="feature-copy">
+            <span class="eyebrow">02 / CONTROL</span>
+            <h3>Powerful moderation</h3>
+            <p>
+              Handle member management and moderation tasks
+              with simple prefix commands.
             </p>
           </div>
         </article>
 
         <article class="feature-card">
-          <div class="card-art moderation-art">
-            <div class="mini-window">
-              <span>MODERATION</span>
-              <div class="mini-line"></div>
-              <div class="mini-line short"></div>
-              <div class="mini-line"></div>
-            </div>
+          <div class="feature-visual visual-community">
+            <div class="community-glyph">✳</div>
+            <span class="community-ring"></span>
           </div>
-          <div class="feature-card-content">
-            <span class="eyebrow">02 / CONTROL</span>
-            <h3>Moderation</h3>
-            <p>Keep your community safe and manageable.</p>
-          </div>
-        </article>
 
-        <article class="feature-card">
-          <div class="card-art community-art">
-            <div class="community-symbol">✳</div>
-          </div>
-          <div class="feature-card-content">
-            <span class="eyebrow">03 / ENGAGEMENT</span>
+          <div class="feature-copy">
+            <span class="eyebrow">03 / MANAGEMENT</span>
             <h3>Community tools</h3>
-            <p>Give members more ways to connect and interact.</p>
+            <p>
+              Make everyday server management easier with
+              practical tools for your team.
+            </p>
           </div>
         </article>
       </div>
@@ -129,41 +149,45 @@
 
     <section class="security-section" id="security">
       <div class="security-copy">
-        <span class="eyebrow">SECURITY THAT MEANS BUSINESS</span>
-        <h2>Stay ahead of<br><span>the unexpected.</span></h2>
+        <span class="eyebrow">BUILT TO PROTECT YOUR COMMUNITY</span>
+        <h2>Stay ready.<br><span>Stay protected.</span></h2>
         <p>
-          Jurukai Anti-Nuke gives server owners control over
-          protection settings, action thresholds, trusted users,
-          and security logs.
+          Configure the protection your server needs. Jurukai Anti-Nuke
+          gives authorized staff control over security settings and trusted access.
         </p>
-        <a href="#commands" class="text-link">Explore Anti-Nuke commands →</a>
+        <a href="#commands" class="text-link">View Anti-Nuke commands <span>↗</span></a>
       </div>
 
       <div class="security-preview">
         <div class="preview-top">
           <span>JURUKAI / SECURITY</span>
-          <span class="preview-indicator">● CONFIGURABLE</span>
+          <span class="preview-status"><i></i> CONFIGURABLE</span>
         </div>
+
         <div class="preview-row">
           <span class="preview-icon">◇</span>
           <div><strong>Channel protection</strong><small>Create · Delete · Update</small></div>
           <span class="preview-arrow">↗</span>
         </div>
+
         <div class="preview-row">
           <span class="preview-icon">⌑</span>
           <div><strong>Role protection</strong><small>Create · Delete · Update</small></div>
           <span class="preview-arrow">↗</span>
         </div>
+
         <div class="preview-row">
           <span class="preview-icon">◎</span>
           <div><strong>Member protection</strong><small>Ban · Kick · Bot additions</small></div>
           <span class="preview-arrow">↗</span>
         </div>
+
         <div class="preview-row">
           <span class="preview-icon">⌁</span>
-          <div><strong>Custom thresholds</strong><small>Choose your own action limits</small></div>
+          <div><strong>Trusted access</strong><small>Admins · Whitelist · Blacklist</small></div>
           <span class="preview-arrow">↗</span>
         </div>
+
         <div class="preview-bottom">YOUR SERVER. YOUR CONFIGURATION.</div>
       </div>
     </section>
@@ -171,13 +195,20 @@
     <section class="content-section command-section" id="commands">
       <div class="section-intro">
         <span class="eyebrow">THE COMMAND DIRECTORY</span>
-        <h2>One bot.<br><span>So many possibilities.</span></h2>
-        <p>Find the commands you need and explore what Jurukai can do.</p>
+        <h2>Find the right tool.<br><span>Get straight to it.</span></h2>
+        <p>
+          Search Jurukai's available commands, check their usage,
+          and find the right command for the job.
+        </p>
       </div>
 
       <div class="command-toolbar">
-        <input id="commandSearch" type="search" placeholder="Search commands..." aria-label="Search commands">
-        <div class="filters" id="commandFilters">
+        <label class="search-wrap">
+          <span>⌕</span>
+          <input id="commandSearch" type="search" placeholder="Search commands..." aria-label="Search commands">
+        </label>
+
+        <div class="filters" id="commandFilters" aria-label="Filter commands">
           <button class="active" data-filter="all">All</button>
           <button data-filter="Moderation">Moderation</button>
           <button data-filter="Anti-Nuke">Anti-Nuke</button>
@@ -186,18 +217,80 @@
         </div>
       </div>
 
-      <div class="command-grid" id="commandGrid">
+      <div class="command-grid" id="commandGrid" aria-live="polite">
         <div class="empty-state">Loading commands...</div>
       </div>
 
-      <p class="directory-note">The command directory is updated as Jurukai grows.</p>
+      <p class="directory-note">
+        The directory reflects currently documented commands
+        and may change as Jurukai develops.
+      </p>
     </section>
 
-    <section class="final-cta" id="support">
-      <span class="eyebrow">YOUR COMMUNITY DESERVES BETTER</span>
-      <h2>Take control<br>with <span>Jurukai.</span></h2>
-      <p>Everything your Discord server needs, in one place.</p>
-      <a href="#commands" class="button-primary">Explore commands <span>→</span></a>
+    <section class="faq-section" id="faq">
+      <div class="section-intro">
+        <span class="eyebrow">GOOD TO KNOW</span>
+        <h2>Frequently asked<br><span>questions.</span></h2>
+        <p>Quick answers to help you get started with Jurukai.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What is Jurukai?</summary>
+          <p>
+            Jurukai is a Discord bot focused on server moderation,
+            Anti-Nuke protection, and community management.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What prefix does Jurukai use?</summary>
+          <p>
+            Jurukai uses the comma prefix. For example, use
+            <code>,help</code> where the relevant help command is available.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I enable Anti-Nuke?</summary>
+          <p>
+            Use <code>,antinuke enable</code> in your server.
+            You need the required server permissions to manage protection.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I find a command?</summary>
+          <p>
+            Use the command directory above. You can search by
+            command name, usage, category, or description.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why isn't a command working?</summary>
+          <p>
+            Check that Jurukai has the required Discord permissions,
+            that you are using the correct command syntax, and that
+            your account has the required role or permissions.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Where can I get help?</summary>
+          <p>
+            Review the command directory for usage details.
+            Official support information can be added here when available.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <span class="eyebrow">TAKE CONTROL OF YOUR SERVER</span>
+      <h2>Built for your<br><span>community.</span></h2>
+      <p>Bring moderation and protection together with Jurukai.</p>
+      <a href="#commands" class="button-primary">Explore commands <span>↗</span></a>
     </section>
   </main>
 
@@ -206,6 +299,7 @@
       <span class="logo-mark">J</span>
       <span>jurukai</span>
     </a>
+
     <span>Made for better communities.</span>
     <a href="#home">Back to top ↑</a>
   </footer>
