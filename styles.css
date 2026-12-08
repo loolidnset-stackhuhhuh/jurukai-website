@@ -1257,3 +1257,182 @@ main, footer, .navbar {
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* SCROLL REVEAL ANIMATIONS */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  --reveal-distance: 32px;
+}
+
+body.scroll-animations .reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance));
+  transition:
+    opacity 700ms cubic-bezier(.2, .7, .2, 1),
+    transform 700ms cubic-bezier(.2, .7, .2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+body.scroll-animations .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero entrance */
+
+.hero-badge,
+.hero h1,
+.hero-inner > p,
+.hero-actions,
+.hero-note {
+  animation: heroEntrance 900ms cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.hero h1 { animation-delay: 100ms; }
+.hero-inner > p { animation-delay: 200ms; }
+.hero-actions { animation-delay: 300ms; }
+.hero-note { animation-delay: 400ms; }
+
+@keyframes heroEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Ambient movement */
+
+.hero-decoration-one {
+  animation: orbitPulse 9s ease-in-out infinite alternate;
+}
+
+.hero-decoration-two {
+  animation: orbitPulse 12s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes orbitPulse {
+  from { opacity: .45; scale: .96; }
+  to { opacity: 1; scale: 1.04; }
+}
+
+/* Cards */
+
+.feature-card,
+.command-card,
+.security-preview {
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.feature-card:hover,
+.command-card:hover {
+  transform: translateY(-6px);
+  border-color: #55c9e899;
+  box-shadow: 0 14px 35px #0003;
+}
+
+.security-preview:hover {
+  transform: translateY(-4px);
+  border-color: #55c9e877;
+}
+
+/* Buttons and links */
+
+.button-primary,
+.button-secondary,
+.nav-button,
+.text-link,
+.primary-nav a {
+  transition:
+    transform 250ms ease,
+    color 250ms ease,
+    background 250ms ease,
+    border-color 250ms ease;
+}
+
+.button-primary:hover,
+.button-secondary:hover {
+  transform: translateY(-3px);
+}
+
+.text-link:hover {
+  transform: translateX(4px);
+}
+
+/* FAQ interaction */
+
+.faq-item summary {
+  transition: color 250ms ease;
+}
+
+.faq-item summary:hover {
+  color: var(--accent);
+}
+
+.faq-item p {
+  animation: faqReveal 300ms ease both;
+}
+
+@keyframes faqReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 700px) {
+  body.scroll-animations .reveal {
+    transform: translateY(20px);
+    transition-duration: 550ms;
+  }
+
+  .feature-card:hover,
+  .command-card:hover,
+  .security-preview:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .hero-decoration-one,
+  .hero-decoration-two {
+    animation-duration: 15s;
+  }
+}
+
+/* Respect reduced-motion settings */
+
+@media (prefers-reduced-motion: reduce) {
+  body.scroll-animations .reveal,
+  body.scroll-animations .reveal.visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-badge,
+  .hero h1,
+  .hero-inner > p,
+  .hero-actions,
+  .hero-note,
+  .hero-decoration-one,
+  .hero-decoration-two {
+    animation: none;
+  }
+}
