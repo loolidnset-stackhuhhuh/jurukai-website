@@ -1516,3 +1516,116 @@ body.scroll-animations .reveal.visible {
     transition: none;
   }
 }
+
+
+
+/* JURUKAI — BLEED-INSPIRED MOBILE HERO */
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 45%;
+  left: 50%;
+  width: 120%;
+  height: 650px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(28, 83, 155, 0.25),
+    rgba(16, 45, 90, 0.12) 45%,
+    transparent 72%
+  );
+  filter: blur(65px);
+  pointer-events: none;
+}
+
+.hero h1 span {
+  background: linear-gradient(
+    100deg,
+    #ffffff,
+    #c4e2ff 45%,
+    #579be8
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 20px rgba(75, 145, 235, 0.2));
+}
+
+.hero-actions a {
+  border-radius: 999px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.button-secondary {
+  background: linear-gradient(
+    145deg,
+    rgba(75, 110, 145, 0.3),
+    rgba(15, 29, 45, 0.8)
+  );
+  border-color: rgba(180, 215, 245, 0.22);
+}
+
+@media (max-width: 700px) {
+  .hero {
+    padding: 145px 22px 100px;
+  }
+
+  .hero h1 {
+    max-width: 620px;
+    margin: 25px auto 30px;
+    font-size: clamp(48px, 12.5vw, 60px);
+    line-height: 1.15;
+    letter-spacing: -2.8px;
+  }
+
+  .hero > .hero-inner > p {
+    max-width: 540px;
+    color: #c3ceda;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .hero-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 60px;
+  }
+
+  .hero-actions a {
+    min-height: 57px;
+    padding: 16px 23px;
+    font-size: 13px;
+  }
+
+  .hero-note {
+    margin-top: 65px;
+    font-size: 11px;
+  }
+
+  .nav-button {
+    border-radius: 999px;
+    background: linear-gradient(120deg, #263f91, #345fc0);
+    border-color: rgba(150, 180, 255, 0.3);
+    color: white;
+  }
+
+  .menu-toggle {
+    border-radius: 50%;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero {
+    padding: 125px 18px 85px;
+  }
+
+  .hero h1 {
+    font-size: 46px;
+    letter-spacing: -2.5px;
+  }
+}
