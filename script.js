@@ -5,6 +5,77 @@ const filters = document.getElementById("commandFilters");
 
 let commands = [];
 let activeFilter = "all";
+let revealObserver = null;
+
+// SCROLL ANIMATIONS
+
+function setupScrollAnimations() {
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (reducedMotion || !("IntersectionObserver" in window)) return;
+
+  document.body.classList.add("scroll-animations");
+
+  revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: "0px 0px -40px 0px"
+  });
+
+  applyScrollReveals();
+}
+
+function applyScrollReveals() {
+  if (!revealObserver) return;
+
+  const selectors = [
+    ".trust-strip",
+    ".section-intro",
+    ".feature-card",
+    ".security-copy",
+    ".security-preview",
+    ".command-toolbar",
+    ".command-card",
+    ".directory-note",
+    ".faq-item",
+    ".final-cta",
+    ".footer"
+  ];
+
+  const elements = document.querySelectorAll(selectors.join(","));
+
+  elements.forEach((element, index) => {
+    if (element.classList.contains("reveal")) return;
+
+    element.classList.add("reveal");
+
+    if (
+      element.classList.contains("feature-card") ||
+      element.classList.contains("command-card") ||
+      element.classList.contains("faq-item")
+    ) {
+      const siblings = Array.from(element.parentElement.children);
+      const position = siblings.indexOf(element);
+
+      element.style.setProperty(
+        "--reveal-delay",
+        `${(position % 4) * 100}ms`
+      );
+    } else {
+      element.style.setProperty("--reveal-delay", "0ms");
+    }
+
+    revealObserver.observe(element);
+  });
+}
 
 // MOBILE NAVIGATION
 
@@ -22,6 +93,7 @@ function setupMobileNavigation() {
 
   menuToggle.addEventListener("click", () => {
     const isOpen = primaryNav.classList.toggle("open");
+
     menuToggle.setAttribute("aria-expanded", String(isOpen));
     menuToggle.setAttribute(
       "aria-label",
@@ -76,6 +148,7 @@ function renderCommands() {
     ].flat().join(" ").toLowerCase();
 
     const matchesSearch = searchable.includes(search);
+
     const matchesCategory =
       activeFilter === "all" ||
       String(command.category || "other").toLowerCase() ===
@@ -106,23 +179,35 @@ function renderCommands() {
       </article>
     `;
   }).join("");
+
+  // Animate cards after every search or filter update.
+  applyScrollReveals();
 }
 
 async function loadCommands() {
   if (!commandGrid) return;
 
   try {
-    const response = await fetch("./commands.json", { cache: "no-store" });
-    if (!response.ok) throw new Error("Could not load commands.");
+    const response = await fetch("./commands.json", {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("Could not load commands.");
+    }
 
     const data = await response.json();
-    if (!Array.isArray(data)) throw new Error("Invalid command list.");
+
+    if (!Array.isArray(data)) {
+      throw new Error("Invalid command list.");
+    }
 
     commands = data;
     renderCommands();
   } catch (error) {
     commandGrid.innerHTML =
       '<div class="empty-state">Unable to load commands right now.</div>';
+
     console.error("Jurukai command directory:", error);
   }
 }
@@ -149,7 +234,6 @@ if (filters) {
 // PARTICLE BACKGROUND
 
 function startParticles() {
-  // Do not run canvas animation on mobile.
   if (window.innerWidth <= 700) return;
 
   const canvas = document.getElementById("particles");
@@ -271,6 +355,7 @@ function startParticles() {
 
   function startAnimation() {
     if (document.hidden || animationFrame !== null) return;
+
     lastFrame = 0;
     animationFrame = requestAnimationFrame(animate);
   }
@@ -289,5 +374,6 @@ function startParticles() {
 // START
 
 setupMobileNavigation();
+setupScrollAnimations();
 loadCommands();
 startParticles();
