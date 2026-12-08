@@ -149,6 +149,9 @@ if (filters) {
 // PARTICLE BACKGROUND
 
 function startParticles() {
+  // Do not run canvas animation on mobile.
+  if (window.innerWidth <= 700) return;
+
   const canvas = document.getElementById("particles");
   if (!canvas) return;
 
@@ -158,6 +161,8 @@ function startParticles() {
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
+
+  if (reducedMotion) return;
 
   let width = 0;
   let height = 0;
@@ -184,16 +189,14 @@ function startParticles() {
   function drawParticles() {
     ctx.clearRect(0, 0, width, height);
 
-    if (!reducedMotion) {
-      for (const particle of particles) {
-        particle.x += particle.vx;
-        particle.y += particle.vy;
+    for (const particle of particles) {
+      particle.x += particle.vx;
+      particle.y += particle.vy;
 
-        if (particle.x < 0) particle.x = width;
-        if (particle.x > width) particle.x = 0;
-        if (particle.y < 0) particle.y = height;
-        if (particle.y > height) particle.y = 0;
-      }
+      if (particle.x < 0) particle.x = width;
+      if (particle.x > width) particle.x = 0;
+      if (particle.y < 0) particle.y = height;
+      if (particle.y > height) particle.y = 0;
     }
 
     ctx.lineWidth = 0.6;
@@ -211,7 +214,7 @@ function startParticles() {
           const opacity =
             (1 - distanceSquared / connectionDistanceSquared) * 0.12;
 
-          ctx.strokeStyle = `rgba(182, 160, 255, ${opacity})`;
+          ctx.strokeStyle = `rgba(85, 201, 232, ${opacity})`;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -223,16 +226,16 @@ function startParticles() {
     for (const particle of particles) {
       ctx.beginPath();
       ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(205, 190, 255, ${particle.opacity})`;
+      ctx.fillStyle = `rgba(145, 223, 242, ${particle.opacity})`;
       ctx.fill();
     }
   }
 
   function resizeCanvas() {
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
-
     width = window.innerWidth;
     height = window.innerHeight;
+
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
 
     canvas.width = Math.floor(width * pixelRatio);
     canvas.height = Math.floor(height * pixelRatio);
@@ -241,13 +244,9 @@ function startParticles() {
 
     ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
-    const isMobile = width < 700;
     const count = Math.min(
-      isMobile ? 28 : 48,
-      Math.max(
-        isMobile ? 16 : 24,
-        Math.floor((width * height) / (isMobile ? 26000 : 22000))
-      )
+      48,
+      Math.max(24, Math.floor((width * height) / 22000))
     );
 
     particles = Array.from({ length: count }, createParticle);
@@ -271,7 +270,7 @@ function startParticles() {
   }
 
   function startAnimation() {
-    if (reducedMotion || document.hidden || animationFrame !== null) return;
+    if (document.hidden || animationFrame !== null) return;
     lastFrame = 0;
     animationFrame = requestAnimationFrame(animate);
   }
