@@ -1637,4 +1637,12 @@ body.scroll-animations .reveal.visible {
       ),
       var(--bg);
   }
+
+  .reveal,
+  .reveal.visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
 }
