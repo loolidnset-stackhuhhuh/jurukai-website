@@ -6,9 +6,48 @@ const filters = document.getElementById("commandFilters");
 let commands = [];
 let activeFilter = "all";
 
-// ------------------------------
+// MOBILE NAVIGATION
+
+function setupMobileNavigation() {
+  const menuToggle = document.getElementById("menuToggle");
+  const primaryNav = document.getElementById("primaryNav");
+
+  if (!menuToggle || !primaryNav) return;
+
+  function closeMenu() {
+    primaryNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+  }
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = primaryNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation" : "Open navigation"
+    );
+  });
+
+  primaryNav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("click", event => {
+    if (
+      !primaryNav.contains(event.target) &&
+      !menuToggle.contains(event.target)
+    ) {
+      closeMenu();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 700) closeMenu();
+  });
+}
+
 // COMMAND DIRECTORY
-// ------------------------------
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, character => ({
@@ -30,13 +69,13 @@ function renderCommands() {
   const results = commands.filter(command => {
     const searchable = [
       command.name,
+      command.aliases,
       command.usage,
       command.category,
       command.description
-    ].join(" ").toLowerCase();
+    ].flat().join(" ").toLowerCase();
 
     const matchesSearch = searchable.includes(search);
-
     const matchesCategory =
       activeFilter === "all" ||
       String(command.category || "other").toLowerCase() ===
@@ -51,27 +90,32 @@ function renderCommands() {
     return;
   }
 
-  commandGrid.innerHTML = results.map(command => `
-    <article class="command-card">
-      <code>${escapeHTML(command.usage || "," + command.name)}</code>
-      <p>${escapeHTML(command.description || "No description available.")}</p>
-      <span class="command-category">
-        ${escapeHTML(command.category || "Other")}
-      </span>
-    </article>
-  `).join("");
+  commandGrid.innerHTML = results.map(command => {
+    const aliases = Array.isArray(command.aliases)
+      ? command.aliases.join(", ")
+      : command.aliases;
+
+    return `
+      <article class="command-card">
+        <code>${escapeHTML(command.usage || "," + command.name)}</code>
+        <p>${escapeHTML(command.description || "No description available.")}</p>
+        ${aliases ? `<p class="command-aliases">Aliases: ${escapeHTML(aliases)}</p>` : ""}
+        <span class="command-category">
+          ${escapeHTML(command.category || "Other")}
+        </span>
+      </article>
+    `;
+  }).join("");
 }
 
 async function loadCommands() {
   if (!commandGrid) return;
 
   try {
-    const response = await fetch("./commands.json");
-
+    const response = await fetch("./commands.json", { cache: "no-store" });
     if (!response.ok) throw new Error("Could not load commands.");
 
     const data = await response.json();
-
     if (!Array.isArray(data)) throw new Error("Invalid command list.");
 
     commands = data;
@@ -79,7 +123,7 @@ async function loadCommands() {
   } catch (error) {
     commandGrid.innerHTML =
       '<div class="empty-state">Unable to load commands right now.</div>';
-    console.error(error);
+    console.error("Jurukai command directory:", error);
   }
 }
 
@@ -102,9 +146,7 @@ if (filters) {
   });
 }
 
-// ------------------------------
-// OPTIMIZED PARTICLES
-// ------------------------------
+// PARTICLE BACKGROUND
 
 function startParticles() {
   const canvas = document.getElementById("particles");
@@ -116,8 +158,6 @@ function startParticles() {
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
-
-  const mobile = window.innerWidth < 700;
 
   let width = 0;
   let height = 0;
@@ -141,36 +181,9 @@ function startParticles() {
     };
   }
 
-  function resizeCanvas() {
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
-
-    width = window.innerWidth;
-    height = window.innerHeight;
-
-    canvas.width = Math.floor(width * pixelRatio);
-    canvas.height = Math.floor(height * pixelRatio);
-
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
-
-    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-
-    const isMobile = width < 700;
-    const count = Math.min(
-      isMobile ? 28 : 48,
-      Math.max(isMobile ? 16 : 24, Math.floor(
-        (width * height) / (isMobile ? 26000 : 22000)
-      ))
-    );
-
-    particles = Array.from({ length: count }, createParticle);
-    drawParticles();
-  }
-
   function drawParticles() {
     ctx.clearRect(0, 0, width, height);
 
-    // Move particles.
     if (!reducedMotion) {
       for (const particle of particles) {
         particle.x += particle.vx;
@@ -183,7 +196,6 @@ function startParticles() {
       }
     }
 
-    // Draw connecting lines without expensive distance calculations.
     ctx.lineWidth = 0.6;
 
     for (let i = 0; i < particles.length; i++) {
@@ -199,7 +211,7 @@ function startParticles() {
           const opacity =
             (1 - distanceSquared / connectionDistanceSquared) * 0.12;
 
-          ctx.strokeStyle = `rgba(125, 115, 255, ${opacity})`;
+          ctx.strokeStyle = `rgba(182, 160, 255, ${opacity})`;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -208,20 +220,38 @@ function startParticles() {
       }
     }
 
-    // Draw simple particles without glow effects.
     for (const particle of particles) {
       ctx.beginPath();
-      ctx.arc(
-        particle.x,
-        particle.y,
-        particle.size,
-        0,
-        Math.PI * 2
-      );
-
-      ctx.fillStyle = `rgba(165, 155, 255, ${particle.opacity})`;
+      ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(205, 190, 255, ${particle.opacity})`;
       ctx.fill();
     }
+  }
+
+  function resizeCanvas() {
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = Math.floor(width * pixelRatio);
+    canvas.height = Math.floor(height * pixelRatio);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+    const isMobile = width < 700;
+    const count = Math.min(
+      isMobile ? 28 : 48,
+      Math.max(
+        isMobile ? 16 : 24,
+        Math.floor((width * height) / (isMobile ? 26000 : 22000))
+      )
+    );
+
+    particles = Array.from({ length: count }, createParticle);
+    drawParticles();
   }
 
   function animate(timestamp) {
@@ -241,10 +271,7 @@ function startParticles() {
   }
 
   function startAnimation() {
-    if (reducedMotion || document.hidden || animationFrame !== null) {
-      return;
-    }
-
+    if (reducedMotion || document.hidden || animationFrame !== null) return;
     lastFrame = 0;
     animationFrame = requestAnimationFrame(animate);
   }
@@ -255,17 +282,13 @@ function startParticles() {
   window.addEventListener("resize", resizeCanvas);
 
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      stopAnimation();
-    } else {
-      startAnimation();
-    }
+    if (document.hidden) stopAnimation();
+    else startAnimation();
   });
 }
 
-// ------------------------------
 // START
-// ------------------------------
 
+setupMobileNavigation();
 loadCommands();
 startParticles();
