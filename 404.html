@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <meta name="robots" content="noindex">
+  <title>Page Not Found — Jurukai</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+
+  <style>
+    body {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .error-page {
+      flex: 1;
+      min-height: 75svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 70px 22px;
+      text-align: center;
+    }
+
+    .error-content {
+      width: 100%;
+      max-width: 580px;
+    }
+
+    .error-code {
+      margin: 0;
+      font-family: var(--heading);
+      font-size: clamp(100px, 23vw, 170px);
+      font-weight: 700;
+      line-height: .95;
+      letter-spacing: -10px;
+      background: linear-gradient(120deg, #75d9f0, #2586b4, #a1eaff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .error-title {
+      margin: 27px 0 12px;
+      font-family: var(--heading);
+      font-size: clamp(25px, 6vw, 34px);
+      letter-spacing: -1px;
+    }
+
+    .error-description {
+      max-width: 420px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .error-path {
+      display: inline-block;
+      max-width: 100%;
+      margin-top: 23px;
+      padding: 10px 15px;
+      overflow-wrap: anywhere;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: #75d9f0;
+      font-size: 11px;
+    }
+
+    .error-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 32px;
+    }
+
+    .error-home {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 49px;
+      padding: 14px 23px;
+      border: 1px solid #6bd5ee;
+      border-radius: 8px;
+      background: #55c9e8;
+      color: #061321;
+      font-size: 12px;
+      font-weight: 700;
+      transition: background .2s, transform .2s;
+    }
+
+    .error-home:hover {
+      transform: translateY(-2px);
+      background: #83e0f5;
+    }
+
+    .error-brand {
+      display: flex;
+      justify-content: center;
+      padding: 0 20px 30px;
+      color: #8295a8;
+      font-size: 10px;
+    }
+
+    @media (max-width: 700px) {
+      .error-page {
+        min-height: 75svh;
+        padding: 55px 22px;
+      }
+
+      .error-code {
+        letter-spacing: -6px;
+      }
+
+      .error-description {
+        font-size: 13px;
+      }
+
+      .error-home {
+        width: 100%;
+        max-width: 260px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <a href="/" class="logo">
+      <span class="logo-mark">J</span>
+      <span>jurukai</span>
+    </a>
+  </header>
+
+  <main class="error-page">
+    <div class="error-content">
+      <div class="hero-badge">
+        <span class="status-dot"></span>
+        JURUKAI / PAGE NOT FOUND
+      </div>
+
+      <h1 class="error-code">404</h1>
+
+      <h2 class="error-title">This page doesn't exist.</h2>
+
+      <p class="error-description">
+        The page you're looking for may have been moved,
+        deleted, or never existed. Check the address and try again.
+      </p>
+
+      <div class="error-path" id="requestedPath"></div>
+
+      <div class="error-actions">
+        <a class="error-home" href="/">
+          <span>←</span>
+          Return Home
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="error-brand">
+    Made for better communities.
+  </footer>
+
+  <script>
+    const pathDisplay = document.getElementById("requestedPath");
+    pathDisplay.textContent = window.location.pathname;
+  </script>
+</body>
+</html>
