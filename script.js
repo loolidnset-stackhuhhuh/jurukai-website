@@ -50,9 +50,7 @@ function applyScrollReveals() {
     ".footer"
   ];
 
-  const elements = document.querySelectorAll(selectors.join(","));
-
-  elements.forEach((element, index) => {
+  document.querySelectorAll(selectors.join(",")).forEach(element => {
     if (element.classList.contains("reveal")) return;
 
     element.classList.add("reveal");
@@ -180,7 +178,6 @@ function renderCommands() {
     `;
   }).join("");
 
-  // Animate cards after every search or filter update.
   applyScrollReveals();
 }
 
@@ -231,11 +228,9 @@ if (filters) {
   });
 }
 
-// PARTICLE BACKGROUND
+// GLOWING PARTICLE BACKGROUND
 
 function startParticles() {
-  if (window.innerWidth <= 700) return;
-
   const canvas = document.getElementById("particles");
   if (!canvas) return;
 
@@ -248,42 +243,58 @@ function startParticles() {
 
   if (reducedMotion) return;
 
+  const isMobile = window.innerWidth <= 700;
+
+  const colors = [
+    { r: 9, g: 28, b: 75, glow: 12 },
+    { r: 38, g: 112, b: 230, glow: 17 },
+    { r: 235, g: 246, b: 255, glow: 19 }
+  ];
+
   let width = 0;
   let height = 0;
   let particles = [];
   let animationFrame = null;
   let lastFrame = 0;
 
-  const frameInterval = 1000 / 30;
-  const connectionDistance = 115;
+  const frameInterval = isMobile ? 1000 / 24 : 1000 / 30;
+  const connectionDistance = isMobile ? 105 : 115;
   const connectionDistanceSquared =
     connectionDistance * connectionDistance;
 
   function createParticle() {
+    const color = colors[
+      Math.floor(Math.random() * colors.length)
+    ];
+
     return {
       x: Math.random() * width,
       y: Math.random() * height,
-      size: Math.random() * 1.2 + 0.5,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      opacity: Math.random() * 0.35 + 0.15
+      size: Math.random() * 1.5 + 0.7,
+      vx: (Math.random() - 0.5) * (isMobile ? 0.28 : 0.4),
+      vy: (Math.random() - 0.5) * (isMobile ? 0.28 : 0.4),
+      opacity: Math.random() * 0.4 + 0.3,
+      color
     };
   }
 
   function drawParticles() {
     ctx.clearRect(0, 0, width, height);
 
+    // Move particles slowly across the screen.
     for (const particle of particles) {
       particle.x += particle.vx;
       particle.y += particle.vy;
 
-      if (particle.x < 0) particle.x = width;
-      if (particle.x > width) particle.x = 0;
-      if (particle.y < 0) particle.y = height;
-      if (particle.y > height) particle.y = 0;
+      if (particle.x < -5) particle.x = width + 5;
+      if (particle.x > width + 5) particle.x = -5;
+      if (particle.y < -5) particle.y = height + 5;
+      if (particle.y > height + 5) particle.y = -5;
     }
 
-    ctx.lineWidth = 0.6;
+    // Draw subtle connections between nearby particles.
+    ctx.lineWidth = 0.7;
+    ctx.shadowBlur = 0;
 
     for (let i = 0; i < particles.length; i++) {
       const a = particles[i];
@@ -296,9 +307,11 @@ function startParticles() {
 
         if (distanceSquared < connectionDistanceSquared) {
           const opacity =
-            (1 - distanceSquared / connectionDistanceSquared) * 0.12;
+            (1 - distanceSquared / connectionDistanceSquared) * 0.13;
 
-          ctx.strokeStyle = `rgba(85, 201, 232, ${opacity})`;
+          ctx.strokeStyle =
+            `rgba(85, 155, 235, ${opacity})`;
+
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -307,33 +320,59 @@ function startParticles() {
       }
     }
 
+    // Draw glowing particles.
     for (const particle of particles) {
+      const { r, g, b, glow } = particle.color;
+
       ctx.beginPath();
-      ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(145, 223, 242, ${particle.opacity})`;
+      ctx.arc(
+        particle.x,
+        particle.y,
+        particle.size,
+        0,
+        Math.PI * 2
+      );
+
+      ctx.fillStyle =
+        `rgba(${r}, ${g}, ${b}, ${particle.opacity})`;
+
+      ctx.shadowColor = `rgba(${r}, ${g}, ${b}, 0.9)`;
+      ctx.shadowBlur = glow;
+
       ctx.fill();
     }
+
+    ctx.shadowBlur = 0;
   }
 
   function resizeCanvas() {
     width = window.innerWidth;
     height = window.innerHeight;
 
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+    const pixelRatio = Math.min(
+      window.devicePixelRatio || 1,
+      isMobile ? 1.25 : 1.5
+    );
 
     canvas.width = Math.floor(width * pixelRatio);
     canvas.height = Math.floor(height * pixelRatio);
+
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
 
     ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
-    const count = Math.min(
-      48,
-      Math.max(24, Math.floor((width * height) / 22000))
+    const count = isMobile
+      ? 32
+      : Math.min(48, Math.max(24, Math.floor(
+          (width * height) / 22000
+        )));
+
+    particles = Array.from(
+      { length: count },
+      createParticle
     );
 
-    particles = Array.from({ length: count }, createParticle);
     drawParticles();
   }
 
@@ -353,7 +392,7 @@ function startParticles() {
     }
   }
 
-  function startAnimation() {
+  function startAnimationLoop() {
     if (document.hidden || animationFrame !== null) return;
 
     lastFrame = 0;
@@ -361,13 +400,16 @@ function startParticles() {
   }
 
   resizeCanvas();
-  startAnimation();
+  startAnimationLoop();
 
   window.addEventListener("resize", resizeCanvas);
 
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stopAnimation();
-    else startAnimation();
+    if (document.hidden) {
+      stopAnimation();
+    } else {
+      startAnimationLoop();
+    }
   });
 }
 
