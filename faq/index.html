@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Frequently asked questions about Jurukai.">
+  <title>FAQ — Jurukai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .faq-page {
+      width: min(850px, calc(100% - 40px));
+      margin: auto;
+      padding: 100px 0;
+    }
+
+    .faq-heading {
+      margin-bottom: 48px;
+      text-align: center;
+    }
+
+    .faq-heading h1 {
+      margin: 20px 0 14px;
+      font-family: var(--heading);
+      font-size: clamp(43px, 9vw, 65px);
+      letter-spacing: -3px;
+    }
+
+    .faq-heading h1 span {
+      color: var(--accent);
+    }
+
+    .faq-heading p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .faq-back {
+      display: inline-block;
+      margin-top: 28px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item summary {
+      padding: 23px 40px 23px 5px;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      position: relative;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      position: absolute;
+      right: 8px;
+      color: var(--accent);
+      font-size: 20px;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item p {
+      margin: 0;
+      padding: 0 35px 23px 5px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .faq-item code {
+      color: var(--accent);
+    }
+
+    .faq-footer {
+      padding: 25px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+      font-size: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a href="/" class="logo">
+      <span class="logo-mark">J</span>
+      <span>jurukai</span>
+    </a>
+    <a href="/" class="text-link">← Back to home</a>
+  </header>
+
+  <main class="faq-page">
+    <div class="faq-heading">
+      <span class="eyebrow">JURUKAI / SUPPORT</span>
+      <h1>Frequently asked<br><span>questions.</span></h1>
+      <p>Everything you need to know about using Jurukai.</p>
+      <a href="/" class="faq-back">← Return to homepage</a>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>What is Jurukai?</summary>
+        <p>Jurukai is a Discord bot focused on server moderation, Anti-Nuke protection, and community management.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>What prefix does Jurukai use?</summary>
+        <p>Jurukai uses the comma prefix. For example, use <code>,help</code> where the relevant help command is available.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do I enable Anti-Nuke?</summary>
+        <p>Use <code>,antinuke enable</code> in your server. You need the required server permissions to manage protection.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do I find a command?</summary>
+        <p>Visit the <a href="/#commands" style="color:var(--accent)">command directory</a> to search commands by name, usage, category, or description.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Why isn't a command working?</summary>
+        <p>Check that Jurukai has the required Discord permissions, that you are using the correct command syntax, and that your account has the required role or permissions.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Where can I get help?</summary>
+        <p>Review the command directory for usage details. Official support information can be added here when available.</p>
+      </details>
+    </div>
+  </main>
+
+  <footer class="faq-footer">
+    Made for better communities.
+  </footer>
+</body>
+</html>
