@@ -2,6 +2,7 @@
 [
   {
     "name": "antinuke",
+    "aliases": ["an"],
     "usage": ",antinuke",
     "category": "Anti-Nuke",
     "description": "View the Anti-Nuke command help."
@@ -107,5 +108,96 @@
     "usage": ",antinuke blacklist list",
     "category": "Anti-Nuke",
     "description": "View blacklisted users."
+  },
+  {
+    "name": "autorole",
+    "usage": ",autorole",
+    "category": "Moderation",
+    "description": "View and manage the server's automatic role settings.",
+    "aliases": []
+  },
+  {
+    "name": "ban",
+    "usage": ",ban @user [reason]",
+    "category": "Moderation",
+    "description": "Ban a member from the server.",
+    "aliases": []
+  },
+  {
+    "name": "hardban",
+    "usage": ",hardban @user [reason]",
+    "category": "Moderation",
+    "description": "Permanently ban a user. Only the server owner can remove this ban.",
+    "aliases": []
+  },
+  {
+    "name": "kick",
+    "usage": ",kick @user [reason]",
+    "category": "Moderation",
+    "description": "Kick a member from the server.",
+    "aliases": []
+  },
+  {
+    "name": "role",
+    "usage": ",role",
+    "category": "Moderation",
+    "description": "Manage roles for server members.",
+    "aliases": ["r"]
+  },
+  {
+    "name": "roleall",
+    "usage": ",roleall @role",
+    "category": "Moderation",
+    "description": "Assign a role to all eligible server members.",
+    "aliases": []
+  },
+  {
+    "name": "softban",
+    "usage": ",softban @user [reason]",
+    "category": "Moderation",
+    "description": "Ban and remove a member's recent messages.",
+    "aliases": []
+  },
+  {
+    "name": "strip",
+    "usage": ",strip @user",
+    "category": "Moderation",
+    "description": "Remove server-management and moderation roles from a member.",
+    "aliases": []
+  },
+  {
+    "name": "tempban",
+    "usage": ",tempban @user <duration> [reason]",
+    "category": "Moderation",
+    "description": "Temporarily ban a user for a specified duration.",
+    "aliases": []
+  },
+  {
+    "name": "timeout",
+    "usage": ",timeout @user [duration] [reason]",
+    "category": "Moderation",
+    "description": "Timeout a server member. Defaults to 5 minutes.",
+    "aliases": ["to"]
+  },
+  {
+    "name": "untime",
+    "usage": ",untime @user",
+    "category": "Moderation",
+    "description": "Remove a member timeout.",
+    "aliases": ["uto"]
+  },
+  {
+    "name": "unban",
+    "usage": ",unban @user",
+    "category": "Moderation",
+    "description": "Unban a user from the server.",
+    "aliases": []
+  },
+  {
+    "name": "warn",
+    "usage": ",warn @user [reason]",
+    "category": "Moderation",
+    "description": "Issue a warning to a server member.",
+    "aliases": []
   }
 ]
