@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>Jurukai Status</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .status-page {
+      width: min(850px, calc(100% - 36px));
+      margin: auto;
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .status-card {
+      margin-top: 35px;
+      padding: 35px 24px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: linear-gradient(145deg, #10243a, #0a1829);
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      background: #55c9e80c;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .status-indicator i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #91a4b8;
+    }
+
+    .status-indicator.online i {
+      background: #42d392;
+      box-shadow: 0 0 14px #42d392;
+    }
+
+    .status-indicator.offline i {
+      background: #ff6262;
+      box-shadow: 0 0 14px #ff6262;
+    }
+
+    .status-card h1 {
+      margin: 25px 0 10px;
+      font-family: var(--heading);
+      font-size: clamp(35px, 8vw, 52px);
+    }
+
+    .status-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .status-details {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 30px;
+      text-align: left;
+    }
+
+    .status-detail {
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #071522;
+    }
+
+    .status-detail span {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .status-detail strong {
+      font-size: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .last-checked {
+      margin-top: 24px;
+      font-size: 11px !important;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 28px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 500px) {
+      .status-details {
+        grid-template-columns: 1fr;
+      }
+
+      .status-page {
+        padding-top: 65px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <a href="../" class="logo">
+      <span class="logo-mark">J</span>
+      <span>jurukai</span>
+    </a>
+    <a href="../" class="nav-button">Website <span>↗</span></a>
+  </header>
+
+  <main class="status-page">
+    <span class="eyebrow">JURUKAI SYSTEM STATUS</span>
+    <h1>Service status.</h1>
+    <p style="color:var(--muted);font-size:13px;">
+      Live monitoring of Jurukai's Discord bot.
+    </p>
+
+    <section class="status-card">
+      <div class="status-indicator" id="statusIndicator">
+        <i></i>
+        <span id="statusText">Checking status...</span>
+      </div>
+
+      <h1 id="mainStatus">Connecting...</h1>
+      <p id="statusDescription">
+        Contacting the Jurukai status API.
+      </p>
+
+      <div class="status-details">
+        <div class="status-detail">
+          <span>Discord connection</span>
+          <strong id="botReady">Checking...</strong>
+        </div>
+
+        <div class="status-detail">
+          <span>Servers connected</span>
+          <strong id="guildCount">—</strong>
+        </div>
+
+        <div class="status-detail">
+          <span>Response latency</span>
+          <strong id="latency">—</strong>
+        </div>
+
+        <div class="status-detail">
+          <span>Bot uptime</span>
+          <strong id="uptime">—</strong>
+        </div>
+      </div>
+
+      <p class="last-checked" id="lastChecked">
+        Last checked: waiting...
+      </p>
+    </section>
+
+    <a href="../" class="back-link">← Back to Jurukai</a>
+  </main>
+
+  <script>
+    const API_URL =
+      "https://jurukai.go.altare.global/api/status";
+
+    function formatUptime(seconds) {
+      if (!Number.isFinite(seconds)) return "Unknown";
+
+      const days = Math.floor(seconds / 86400);
+      const hours = Math.floor((seconds % 86400) / 3600);
+      const minutes = Math.floor((seconds % 3600) / 60);
+
+      return [
+        days ? `${days}d` : "",
+        hours ? `${hours}h` : "",
+        `${minutes}m`
+      ].filter(Boolean).join(" ");
+    }
+
+    function showOffline(message) {
+      document.getElementById("statusIndicator")
+        .className = "status-indicator offline";
+
+      document.getElementById("statusText").textContent =
+        "Connection unavailable";
+
+      document.getElementById("mainStatus").textContent =
+        "Unable to verify";
+
+      document.getElementById("statusDescription").textContent =
+        message;
+
+      document.getElementById("botReady").textContent =
+        "Unknown";
+
+      document.getElementById("lastChecked").textContent =
+        "Last checked: " + new Date().toLocaleTimeString();
+    }
+
+    async function checkStatus() {
+      try {
+        const response = await fetch(API_URL, {
+          cache: "no-store",
+          signal: AbortSignal.timeout(10000)
+        });
+
+        if (!response.ok) {
+          throw new Error("Status API returned an error.");
+        }
+
+        const data = await response.json();
+
+        if (data.service !== "Jurukai") {
+          throw new Error("Unexpected status response.");
+        }
+
+        const online =
+          data.status === "online" && data.bot_ready === true;
+
+        document.getElementById("statusIndicator")
+          .className = "status-indicator " +
+            (online ? "online" : "offline");
+
+        document.getElementById("statusText").textContent =
+          online ? "All systems operational" : "Bot offline";
+
+        document.getElementById("mainStatus").textContent =
+          online ? "Jurukai is online." : "Jurukai is offline.";
+
+        document.getElementById("statusDescription").textContent =
+          online
+            ? "The Discord bot is connected and responding."
+            : "The bot is not currently reporting a ready Discord connection.";
+
+        document.getElementById("botReady").textContent =
+          data.bot_ready ? "Connected" : "Disconnected";
+
+        document.getElementById("guildCount").textContent =
+          data.guilds ?? "Unknown";
+
+        document.getElementById("latency").textContent =
+          Number.isFinite(data.latency_ms) && data.latency_ms >= 0
+            ? `${data.latency_ms} ms`
+            : "Waiting for heartbeat";
+
+        document.getElementById("uptime").textContent =
+          formatUptime(data.uptime_seconds);
+
+        document.getElementById("lastChecked").textContent =
+          "Last checked: " + new Date().toLocaleTimeString();
+
+      } catch (error) {
+        showOffline(
+          "We couldn't reach the status API. This doesn't necessarily mean the bot is offline."
+        );
+
+        console.error("Jurukai status check:", error);
+      }
+    }
+
+    checkStatus();
+    setInterval(checkStatus, 30000);
+  </script>
+</body>
+</html>
