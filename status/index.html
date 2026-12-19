@@ -74,23 +74,30 @@
       line-height: 1.8;
     }
 
-    .component-section {
+    .component-section,
+    .history-section {
       margin-top: 34px;
       text-align: left;
     }
 
-    .component-section h2 {
+    .component-section h2,
+    .history-section h2 {
       margin: 0 0 14px;
       font-size: 19px;
     }
 
-    .component-list {
+    .component-list,
+    .uptime-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
     }
 
-    .component {
+    .component,
+    .status-detail,
+    .uptime-card,
+    .history-component,
+    .incident {
       min-width: 0;
       padding: 17px;
       border: 1px solid var(--border);
@@ -129,23 +136,92 @@
       text-align: left;
     }
 
-    .status-detail {
-      padding: 17px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #071522;
-    }
-
-    .status-detail span {
+    .status-detail span,
+    .uptime-card span {
       display: block;
       margin-bottom: 8px;
       color: var(--muted);
-      font-size: 10px;
+      font-size: 11px;
     }
 
     .status-detail strong {
       font-size: 15px;
       overflow-wrap: anywhere;
+    }
+
+    .history-description {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .uptime-card strong {
+      display: block;
+      margin-top: 10px;
+      font-size: 23px;
+    }
+
+    .uptime-card small {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .history-components,
+    .incident-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 17px;
+    }
+
+    .history-component h3 {
+      margin: 0 0 14px;
+      font-size: 13px;
+    }
+
+    .history-periods {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .history-period span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .history-period strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 14px;
+    }
+
+    .incident strong {
+      font-size: 12px;
+    }
+
+    .incident p {
+      margin: 7px 0 0;
+      font-size: 11px;
+    }
+
+    .incident-open {
+      color: #ff7777;
+    }
+
+    .incident-resolved {
+      color: #42d392;
+    }
+
+    .empty-history {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #071522;
+      color: var(--muted);
+      font-size: 12px;
     }
 
     .last-checked {
@@ -162,7 +238,8 @@
     }
 
     @media (max-width: 650px) {
-      .component-list {
+      .component-list,
+      .uptime-grid {
         grid-template-columns: 1fr;
       }
 
@@ -172,6 +249,16 @@
 
       .status-details {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .history-periods {
+        gap: 5px;
+      }
+
+      .history-period strong {
+        font-size: 12px;
       }
     }
   </style>
@@ -204,14 +291,13 @@
 
       <section class="component-section">
         <h2>Component status</h2>
-
         <div class="component-list">
           <article class="component online" id="websiteComponent">
             <div class="component-top">
               <i class="component-dot"></i>
               <strong>Website</strong>
             </div>
-            <p>Jurukai status page availability.</p>
+            <p>Jurukai website availability.</p>
             <span class="component-state" id="websiteState">Operational</span>
           </article>
 
@@ -240,22 +326,110 @@
           <span>Servers connected</span>
           <strong id="guildCount">—</strong>
         </div>
-
         <div class="status-detail">
           <span>Response latency</span>
           <strong id="latency">—</strong>
         </div>
-
         <div class="status-detail">
           <span>Bot uptime</span>
           <strong id="uptime">—</strong>
         </div>
-
         <div class="status-detail">
           <span>Refresh interval</span>
           <strong>30 seconds</strong>
         </div>
       </div>
+
+      <section class="history-section">
+        <h2>Historical uptime</h2>
+        <p class="history-description">
+          Calculated from saved monitoring checks. History begins when monitoring was first enabled.
+        </p>
+
+        <div class="uptime-grid">
+          <div class="uptime-card">
+            <span>Last 24 hours</span>
+            <strong id="overall24">Collecting...</strong>
+            <small id="checks24">Waiting for history</small>
+          </div>
+          <div class="uptime-card">
+            <span>Last 7 days</span>
+            <strong id="overall7">Collecting...</strong>
+            <small id="checks7">Waiting for history</small>
+          </div>
+          <div class="uptime-card">
+            <span>Last 30 days</span>
+            <strong id="overall30">Collecting...</strong>
+            <small id="checks30">Waiting for history</small>
+          </div>
+        </div>
+
+        <div class="history-components">
+          <div class="history-component">
+            <h3>Website uptime</h3>
+            <div class="history-periods">
+              <div class="history-period">
+                <span>24 hours</span>
+                <strong id="website24">—</strong>
+              </div>
+              <div class="history-period">
+                <span>7 days</span>
+                <strong id="website7">—</strong>
+              </div>
+              <div class="history-period">
+                <span>30 days</span>
+                <strong id="website30">—</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="history-component">
+            <h3>Status API uptime</h3>
+            <div class="history-periods">
+              <div class="history-period">
+                <span>24 hours</span>
+                <strong id="api24">—</strong>
+              </div>
+              <div class="history-period">
+                <span>7 days</span>
+                <strong id="api7">—</strong>
+              </div>
+              <div class="history-period">
+                <span>30 days</span>
+                <strong id="api30">—</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="history-component">
+            <h3>Discord bot uptime</h3>
+            <div class="history-periods">
+              <div class="history-period">
+                <span>24 hours</span>
+                <strong id="bot24">—</strong>
+              </div>
+              <div class="history-period">
+                <span>7 days</span>
+                <strong id="bot7">—</strong>
+              </div>
+              <div class="history-period">
+                <span>30 days</span>
+                <strong id="bot30">—</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="history-section">
+        <h2>Incident history</h2>
+        <p class="history-description">
+          Recorded service interruptions and their recovery status.
+        </p>
+        <div class="incident-list" id="incidentList">
+          <div class="empty-history">Loading incident history...</div>
+        </div>
+      </section>
 
       <p class="last-checked" id="lastChecked">
         Last checked: waiting...
@@ -267,6 +441,7 @@
 
   <script>
     const API_URL = "https://jurukai.go.altare.global/api/status";
+    const HISTORY_URL = "./history.json";
 
     function setComponent(id, stateId, state, label) {
       document.getElementById(id).className = "component " + state;
@@ -291,22 +466,15 @@
       setComponent("apiComponent", "apiState", "offline", "Unavailable");
       setComponent("botComponent", "botState", "warning", "Unable to verify");
 
-      document.getElementById("statusIndicator").className =
-        "status-indicator offline";
-
-      document.getElementById("statusText").textContent =
-        "Status check failed";
-
-      document.getElementById("mainStatus").textContent =
-        "Unable to verify.";
-
+      document.getElementById("statusIndicator").className = "status-indicator offline";
+      document.getElementById("statusText").textContent = "Status check failed";
+      document.getElementById("mainStatus").textContent = "Unable to verify.";
       document.getElementById("statusDescription").textContent =
         "The status API could not be reached. This does not necessarily mean the bot is offline.";
 
       document.getElementById("guildCount").textContent = "—";
       document.getElementById("latency").textContent = "—";
       document.getElementById("uptime").textContent = "—";
-
       document.getElementById("lastChecked").textContent =
         "Last checked: " + new Date().toLocaleTimeString();
     }
@@ -318,20 +486,14 @@
           signal: AbortSignal.timeout(10000)
         });
 
-        if (!response.ok) {
-          throw new Error("Status API returned an error.");
-        }
+        if (!response.ok) throw new Error("Status API returned an error.");
 
         const data = await response.json();
-
-        if (data.service !== "Jurukai") {
-          throw new Error("Unexpected status response.");
-        }
+        if (data.service !== "Jurukai") throw new Error("Unexpected status response.");
 
         setComponent("apiComponent", "apiState", "online", "Operational");
 
-        const online =
-          data.status === "online" && data.bot_ready === true;
+        const online = data.status === "online" && data.bot_ready === true;
 
         setComponent(
           "botComponent",
@@ -354,8 +516,7 @@
             ? "The API is responding and the Discord bot is connected."
             : "The API is responding, but the bot is not reporting a ready Discord connection.";
 
-        document.getElementById("guildCount").textContent =
-          data.guilds ?? "Unknown";
+        document.getElementById("guildCount").textContent = data.guilds ?? "Unknown";
 
         document.getElementById("latency").textContent =
           Number.isFinite(data.latency_ms) && data.latency_ms >= 0
@@ -374,8 +535,126 @@
       }
     }
 
+    function percentage(checks, component, hours) {
+      const cutoff = Date.now() - hours * 60 * 60 * 1000;
+
+      const relevant = checks.filter(check =>
+        Date.parse(check.timestamp) >= cutoff &&
+        typeof check[component] === "boolean"
+      );
+
+      if (!relevant.length) return null;
+
+      const online = relevant.filter(check => check[component]).length;
+      return (online / relevant.length) * 100;
+    }
+
+    function displayPercentage(value) {
+      return value === null ? "Collecting..." : value.toFixed(2) + "%";
+    }
+
+    function updateHistory(data) {
+      const checks = Array.isArray(data.checks) ? data.checks : [];
+
+      const periods = [
+        { hours: 24, suffix: "24" },
+        { hours: 168, suffix: "7" },
+        { hours: 720, suffix: "30" }
+      ];
+
+      for (const period of periods) {
+        const { hours, suffix } = period;
+
+        const overallChecks = checks.filter(check =>
+          Date.parse(check.timestamp) >= Date.now() - hours * 3600000 &&
+          typeof check.website === "boolean" &&
+          typeof check.api === "boolean" &&
+          typeof check.bot === "boolean"
+        );
+
+        const overall = overallChecks.length
+          ? overallChecks.filter(check =>
+              check.website && check.api && check.bot
+            ).length / overallChecks.length * 100
+          : null;
+
+        document.getElementById("overall" + suffix).textContent =
+          displayPercentage(overall);
+
+        document.getElementById("checks" + suffix).textContent =
+          overallChecks.length + " recorded checks";
+
+        for (const component of ["website", "api", "bot"]) {
+          document.getElementById(component + suffix).textContent =
+            displayPercentage(percentage(checks, component, hours));
+        }
+      }
+
+      renderIncidents(data.incidents || []);
+    }
+
+    function renderIncidents(incidents) {
+      const container = document.getElementById("incidentList");
+      container.replaceChildren();
+
+      if (!incidents.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-history";
+        empty.textContent = "No incidents have been recorded.";
+        container.appendChild(empty);
+        return;
+      }
+
+      for (const incident of incidents.slice().reverse()) {
+        const card = document.createElement("article");
+        card.className = "incident";
+
+        const title = document.createElement("strong");
+        title.textContent = incident.component + " — " +
+          (incident.resolved_at ? "Resolved" : "Ongoing");
+        title.className = incident.resolved_at
+          ? "incident-resolved"
+          : "incident-open";
+
+        const started = document.createElement("p");
+        started.textContent = "Started: " +
+          new Date(incident.started_at).toLocaleString();
+
+        const ended = document.createElement("p");
+        ended.textContent = incident.resolved_at
+          ? "Resolved: " + new Date(incident.resolved_at).toLocaleString()
+          : "This incident is still ongoing.";
+
+        card.append(title, started, ended);
+        container.appendChild(card);
+      }
+    }
+
+    async function loadHistory() {
+      try {
+        const response = await fetch(
+          HISTORY_URL + "?t=" + Date.now(),
+          { cache: "no-store" }
+        );
+
+        if (!response.ok) throw new Error("History file unavailable.");
+
+        const data = await response.json();
+        updateHistory(data);
+
+      } catch (error) {
+        console.error("Jurukai history:", error);
+
+        document.getElementById("incidentList").textContent =
+          "History is not available yet. Monitoring may still be starting.";
+      }
+    }
+
     checkStatus();
+    loadHistory();
+
     setInterval(checkStatus, 30000);
+    setInterval(loadHistory, 300000);
   </script>
 </body>
 </html>
