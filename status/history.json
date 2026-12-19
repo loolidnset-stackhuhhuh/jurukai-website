@@ -1,0 +1,11 @@
+{
+  "checks": [
+    {
+      "timestamp": "2026-12-19T23:11:25.078519Z",
+      "website": true,
+      "api": true,
+      "bot": true
+    }
+  ],
+  "incidents": []
+}
