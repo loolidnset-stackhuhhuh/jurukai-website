@@ -4,306 +4,709 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090a0d">
-  <meta name="description" content="Jurukai is a Discord bot for moderation, server security, and community management.">
-  <title>Jurukai — Discord Bot</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#07111f">
+  <title>Jurukai Status</title>
+  <link rel="stylesheet" href="../styles.css">
+
+  <style>
+    .status-page {
+      width: min(900px, calc(100% - 36px));
+      margin: auto;
+      padding: 85px 0;
+      text-align: center;
+    }
+
+    .status-card {
+      margin-top: 30px;
+      padding: 32px 24px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: linear-gradient(145deg, #10243a, #0a1829);
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      background: #55c9e80c;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .status-indicator i,
+    .component-dot {
+      width: 9px;
+      height: 9px;
+      flex: 0 0 9px;
+      border-radius: 50%;
+      background: #91a4b8;
+    }
+
+    .status-indicator.online i,
+    .component.online .component-dot {
+      background: #42d392;
+      box-shadow: 0 0 14px #42d392;
+    }
+
+    .status-indicator.offline i,
+    .component.offline .component-dot {
+      background: #ff6262;
+      box-shadow: 0 0 14px #ff6262;
+    }
+
+    .status-indicator.warning i,
+    .component.warning .component-dot {
+      background: #f3c969;
+      box-shadow: 0 0 14px #f3c969;
+    }
+
+    .status-card h1 {
+      margin: 23px 0 10px;
+      font-size: clamp(34px, 8vw, 50px);
+    }
+
+    .status-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .component-section {
+      margin-top: 34px;
+      text-align: left;
+    }
+
+    .component-section h2 {
+      margin: 0 0 14px;
+      font-size: 19px;
+    }
+
+    .component-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .component {
+      min-width: 0;
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #071522;
+    }
+
+    .component-top {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .component strong {
+      font-size: 13px;
+    }
+
+    .component p {
+      margin: 10px 0 0;
+      font-size: 11px;
+    }
+
+    .component-state {
+      display: block;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .status-details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 25px;
+      text-align: left;
+    }
+
+    .status-detail {
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #071522;
+    }
+
+    .status-detail span {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .status-detail strong {
+      font-size: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .history-section {
+      margin-top: 35px;
+      text-align: left;
+    }
+
+    .history-section h2 {
+      margin-bottom: 8px;
+      font-size: 19px;
+    }
+
+    .history-description {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .uptime-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .uptime-card {
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #071522;
+    }
+
+    .uptime-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .uptime-card strong {
+      display: block;
+      margin-top: 10px;
+      font-size: 23px;
+    }
+
+    .uptime-card small {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .history-components {
+      display: grid;
+      gap: 12px;
+      margin-top: 17px;
+    }
+
+    .history-component {
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #071522;
+    }
+
+    .history-component h3 {
+      margin: 0 0 14px;
+      font-size: 13px;
+    }
+
+    .history-periods {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .history-period {
+      min-width: 0;
+    }
+
+    .history-period span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .history-period strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 14px;
+    }
+
+    .incident-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .incident {
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #071522;
+    }
+
+    .incident strong {
+      font-size: 12px;
+    }
+
+    .incident p {
+      margin: 7px 0 0;
+      font-size: 11px;
+    }
+
+    .incident-open {
+      color: #ff7777;
+    }
+
+    .incident-resolved {
+      color: #42d392;
+    }
+
+    .empty-history {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #071522;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .last-checked {
+      margin-top: 22px;
+      font-size: 11px !important;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 26px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 650px) {
+      .component-list,
+      .uptime-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .status-page {
+        padding-top: 60px;
+      }
+
+      .status-details {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .history-periods {
+        gap: 5px;
+      }
+
+      .history-period strong {
+        font-size: 12px;
+      }
+    }
+  </style>
 </head>
 
 <body>
-  <canvas id="particles" aria-hidden="true"></canvas>
-  <div class="background-glow" aria-hidden="true"></div>
-
   <header class="navbar">
-    <a href="#home" class="logo">
+    <a href="../" class="logo">
       <span class="logo-mark">J</span>
       <span>jurukai</span>
     </a>
-
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav">
-      <span></span>
-      <span></span>
-    </button>
-
-    <nav id="primaryNav" class="primary-nav">
-      <a href="#features">Features</a>
-      <a href="#commands">Commands</a>
-      <a href="#security">Security</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-
-    <a href="#commands" class="nav-button">Explore commands <span>↗</span></a>
+    <a href="../" class="nav-button">Website ↗</a>
   </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-inner">
-        <div class="hero-badge">
-          <span class="status-dot"></span>
-          DISCORD MODERATION & SECURITY
-        </div>
+  <main class="status-page">
+    <span class="eyebrow">JURUKAI SYSTEM STATUS</span>
+    <h1>Service status.</h1>
+    <p style="color:var(--muted);font-size:13px;">
+      Live monitoring of Jurukai's Discord bot and website services.
+    </p>
 
-        <h1>Make your server<br><span>your own.</span></h1>
-
-        <p>
-          Meet Jurukai — powerful moderation, configurable Anti-Nuke
-          protection, and the tools you need to keep your community under control.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#features" class="button-primary">Discover Jurukai <span>↗</span></a>
-          <a href="#commands" class="button-secondary">Browse commands</a>
-        </div>
-
-        <div class="hero-note">
-          <span class="note-line"></span>
-          Built for communities that expect more
-          <span class="note-line"></span>
-        </div>
+    <section class="status-card">
+      <div class="status-indicator" id="statusIndicator">
+        <i></i>
+        <span id="statusText">Checking status...</span>
       </div>
 
-      <div class="hero-decoration hero-decoration-one"></div>
-      <div class="hero-decoration hero-decoration-two"></div>
-    </section>
+      <h1 id="mainStatus">Connecting...</h1>
+      <p id="statusDescription">Contacting the Jurukai status API.</p>
 
-    <section class="trust-strip">
-      <span>MODERATION</span>
-      <i>✳</i>
-      <span>SERVER SECURITY</span>
-      <i>✳</i>
-      <span>MANAGEMENT</span>
-      <i>✳</i>
-      <span>COMMUNITY</span>
-    </section>
+      <section class="component-section">
+        <h2>Component status</h2>
 
-    <section class="content-section" id="features">
-      <div class="section-intro">
-        <span class="eyebrow">TOOLS THAT WORK TOGETHER</span>
-        <h2>Everything your server needs.<br><span>All in one place.</span></h2>
-        <p>
-          Less clutter, more control. Jurukai brings essential server
-          tools together in one streamlined bot.
-        </p>
-      </div>
-
-      <div class="feature-grid">
-        <article class="feature-card feature-wide">
-          <div class="feature-visual visual-security">
-            <div class="visual-orbit"></div>
-            <div class="visual-core">⌑</div>
-            <span class="visual-caption">JURUKAI SECURITY SYSTEM</span>
-          </div>
-
-          <div class="feature-copy">
-            <span class="eyebrow">01 / PROTECTION</span>
-            <h3>Anti-Nuke protection</h3>
-            <p>
-              Protect your server from destructive activity with
-              configurable protections, thresholds, trusted users,
-              and security logging.
-            </p>
-            <a href="#security" class="text-link">Explore security <span>↗</span></a>
-          </div>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-visual visual-moderation">
-            <div class="mock-panel">
-              <div class="mock-panel-head"><span></span><span></span><span></span></div>
-              <div class="mock-row"></div>
-              <div class="mock-row short"></div>
-              <div class="mock-row"></div>
+        <div class="component-list">
+          <article class="component online" id="websiteComponent">
+            <div class="component-top">
+              <i class="component-dot"></i>
+              <strong>Website</strong>
             </div>
-          </div>
+            <p>Jurukai website availability.</p>
+            <span class="component-state" id="websiteState">Operational</span>
+          </article>
 
-          <div class="feature-copy">
-            <span class="eyebrow">02 / CONTROL</span>
-            <h3>Powerful moderation</h3>
-            <p>
-              Handle member management and moderation tasks
-              with simple prefix commands.
-            </p>
-          </div>
-        </article>
+          <article class="component" id="apiComponent">
+            <div class="component-top">
+              <i class="component-dot"></i>
+              <strong>Status API</strong>
+            </div>
+            <p>Live endpoint providing bot health information.</p>
+            <span class="component-state" id="apiState">Checking...</span>
+          </article>
 
-        <article class="feature-card">
-          <div class="feature-visual visual-community">
-            <div class="community-glyph">✳</div>
-            <span class="community-ring"></span>
-          </div>
+          <article class="component" id="botComponent">
+            <div class="component-top">
+              <i class="component-dot"></i>
+              <strong>Discord bot</strong>
+            </div>
+            <p>Jurukai's Discord connection and readiness.</p>
+            <span class="component-state" id="botState">Checking...</span>
+          </article>
+        </div>
+      </section>
 
-          <div class="feature-copy">
-            <span class="eyebrow">03 / MANAGEMENT</span>
-            <h3>Community tools</h3>
-            <p>
-              Make everyday server management easier with
-              practical tools for your team.
-            </p>
-          </div>
-        </article>
+      <div class="status-details">
+        <div class="status-detail">
+          <span>Servers connected</span>
+          <strong id="guildCount">—</strong>
+        </div>
+
+        <div class="status-detail">
+          <span>Response latency</span>
+          <strong id="latency">—</strong>
+        </div>
+
+        <div class="status-detail">
+          <span>Bot uptime</span>
+          <strong id="uptime">—</strong>
+        </div>
+
+        <div class="status-detail">
+          <span>Refresh interval</span>
+          <strong>30 seconds</strong>
+        </div>
       </div>
-    </section>
 
-    <section class="security-section" id="security">
-      <div class="security-copy">
-        <span class="eyebrow">BUILT TO PROTECT YOUR COMMUNITY</span>
-        <h2>Stay ready.<br><span>Stay protected.</span></h2>
-        <p>
-          Configure the protection your server needs. Jurukai Anti-Nuke
-          gives authorized staff control over security settings and trusted access.
+      <section class="history-section">
+        <h2>Historical uptime</h2>
+        <p class="history-description">
+          Calculated from saved monitoring checks. History begins when monitoring was first enabled.
         </p>
-        <a href="#commands" class="text-link">View Anti-Nuke commands <span>↗</span></a>
-      </div>
 
-      <div class="security-preview">
-        <div class="preview-top">
-          <span>JURUKAI / SECURITY</span>
-          <span class="preview-status"><i></i> CONFIGURABLE</span>
+        <div class="uptime-grid">
+          <div class="uptime-card">
+            <span>Last 24 hours</span>
+            <strong id="overall24">Collecting...</strong>
+            <small id="checks24">Waiting for history</small>
+          </div>
+
+          <div class="uptime-card">
+            <span>Last 7 days</span>
+            <strong id="overall7">Collecting...</strong>
+            <small id="checks7">Waiting for history</small>
+          </div>
+
+          <div class="uptime-card">
+            <span>Last 30 days</span>
+            <strong id="overall30">Collecting...</strong>
+            <small id="checks30">Waiting for history</small>
+          </div>
         </div>
 
-        <div class="preview-row">
-          <span class="preview-icon">◇</span>
-          <div><strong>Channel protection</strong><small>Create · Delete · Update</small></div>
-          <span class="preview-arrow">↗</span>
+        <div class="history-components">
+          <article class="history-component">
+            <h3>Website uptime</h3>
+            <div class="history-periods" id="websiteHistory"></div>
+          </article>
+
+          <article class="history-component">
+            <h3>Status API uptime</h3>
+            <div class="history-periods" id="apiHistory"></div>
+          </article>
+
+          <article class="history-component">
+            <h3>Discord bot uptime</h3>
+            <div class="history-periods" id="botHistory"></div>
+          </article>
         </div>
+      </section>
 
-        <div class="preview-row">
-          <span class="preview-icon">⌑</span>
-          <div><strong>Role protection</strong><small>Create · Delete · Update</small></div>
-          <span class="preview-arrow">↗</span>
-        </div>
-
-        <div class="preview-row">
-          <span class="preview-icon">◎</span>
-          <div><strong>Member protection</strong><small>Ban · Kick · Bot additions</small></div>
-          <span class="preview-arrow">↗</span>
-        </div>
-
-        <div class="preview-row">
-          <span class="preview-icon">⌁</span>
-          <div><strong>Trusted access</strong><small>Admins · Whitelist · Blacklist</small></div>
-          <span class="preview-arrow">↗</span>
-        </div>
-
-        <div class="preview-bottom">YOUR SERVER. YOUR CONFIGURATION.</div>
-      </div>
-    </section>
-
-    <section class="content-section command-section" id="commands">
-      <div class="section-intro">
-        <span class="eyebrow">THE COMMAND DIRECTORY</span>
-        <h2>Find the right tool.<br><span>Get straight to it.</span></h2>
-        <p>
-          Search Jurukai's available commands, check their usage,
-          and find the right command for the job.
+      <section class="history-section">
+        <h2>Incident history</h2>
+        <p class="history-description">
+          Recorded outages and recoveries from the monitoring system.
         </p>
-      </div>
-
-      <div class="command-toolbar">
-        <label class="search-wrap">
-          <span>⌕</span>
-          <input id="commandSearch" type="search" placeholder="Search commands..." aria-label="Search commands">
-        </label>
-
-        <div class="filters" id="commandFilters" aria-label="Filter commands">
-          <button class="active" data-filter="all">All</button>
-          <button data-filter="Moderation">Moderation</button>
-          <button data-filter="Anti-Nuke">Anti-Nuke</button>
-          <button data-filter="Community">Community</button>
-          <button data-filter="Utility">Utility</button>
+        <div class="incident-list" id="incidentList">
+          <div class="empty-history">Loading incident history...</div>
         </div>
-      </div>
+      </section>
 
-      <div class="command-grid" id="commandGrid" aria-live="polite">
-        <div class="empty-state">Loading commands...</div>
-      </div>
-
-      <p class="directory-note">
-        The directory reflects currently documented commands
-        and may change as Jurukai develops.
+      <p class="last-checked" id="lastChecked">
+        Last checked: waiting...
       </p>
     </section>
 
-    <section class="faq-section" id="faq">
-      <div class="section-intro">
-        <span class="eyebrow">GOOD TO KNOW</span>
-        <h2>Frequently asked<br><span>questions.</span></h2>
-        <p>Quick answers to help you get started with Jurukai.</p>
-      </div>
-
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary>What is Jurukai?</summary>
-          <p>
-            Jurukai is a Discord bot focused on server moderation,
-            Anti-Nuke protection, and community management.
-          </p>
-        </details>
-
-        <details class="faq-item">
-          <summary>What prefix does Jurukai use?</summary>
-          <p>
-            Jurukai uses the comma prefix. For example, use
-            <code>,help</code> where the relevant help command is available.
-          </p>
-        </details>
-
-        <details class="faq-item">
-          <summary>How do I enable Anti-Nuke?</summary>
-          <p>
-            Use <code>,antinuke enable</code> in your server.
-            You need the required server permissions to manage protection.
-          </p>
-        </details>
-
-        <details class="faq-item">
-          <summary>How do I find a command?</summary>
-          <p>
-            Use the command directory above. You can search by
-            command name, usage, category, or description.
-          </p>
-        </details>
-
-        <details class="faq-item">
-          <summary>Why isn't a command working?</summary>
-          <p>
-            Check that Jurukai has the required Discord permissions,
-            that you are using the correct command syntax, and that
-            your account has the required role or permissions.
-          </p>
-        </details>
-
-        <details class="faq-item">
-          <summary>Where can I get help?</summary>
-          <p>
-            Review the command directory for usage details.
-            Official support information can be added here when available.
-          </p>
-        </details>
-      </div>
-    </section>
-
-    <section class="final-cta">
-      <span class="eyebrow">TAKE CONTROL OF YOUR SERVER</span>
-      <h2>Built for your<br><span>community.</span></h2>
-      <p>Bring moderation and protection together with Jurukai.</p>
-      <a href="#commands" class="button-primary">Explore commands <span>↗</span></a>
-    </section>
+    <a href="../" class="back-link">← Back to Jurukai</a>
   </main>
 
-  <footer class="footer">
-    <a href="#home" class="logo">
-      <span class="logo-mark">J</span>
-      <span>jurukai</span>
-    </a>
+  <script>
+    const API_URL = "https://jurukai.go.altare.global/api/status";
+    const HISTORY_URL = "./history.json";
 
-    <span>Made for better communities.</span>
-    <a href="#home">Back to top ↑</a>
-  </footer>
+    function setComponent(id, stateId, state, label) {
+      document.getElementById(id).className = "component " + state;
+      document.getElementById(stateId).textContent = label;
+    }
 
-  <script src="script.js"></script>
+    function formatUptime(seconds) {
+      if (!Number.isFinite(seconds)) return "Unknown";
+
+      const days = Math.floor(seconds / 86400);
+      const hours = Math.floor((seconds % 86400) / 3600);
+      const minutes = Math.floor((seconds % 3600) / 60);
+
+      return [
+        days ? days + "d" : "",
+        hours ? hours + "h" : "",
+        minutes + "m"
+      ].filter(Boolean).join(" ");
+    }
+
+    function showOffline() {
+      setComponent("apiComponent", "apiState", "offline", "Unavailable");
+      setComponent("botComponent", "botState", "warning", "Unable to verify");
+
+      document.getElementById("statusIndicator").className =
+        "status-indicator offline";
+
+      document.getElementById("statusText").textContent =
+        "Status check failed";
+
+      document.getElementById("mainStatus").textContent =
+        "Unable to verify.";
+
+      document.getElementById("statusDescription").textContent =
+        "The status API could not be reached. This does not necessarily mean the bot is offline.";
+
+      document.getElementById("guildCount").textContent = "—";
+      document.getElementById("latency").textContent = "—";
+      document.getElementById("uptime").textContent = "—";
+
+      document.getElementById("lastChecked").textContent =
+        "Last checked: " + new Date().toLocaleTimeString();
+    }
+
+    function calculateUptime(checks, component, hours) {
+      const cutoff = Date.now() - hours * 60 * 60 * 1000;
+
+      const relevant = checks.filter(check => {
+        const time = Date.parse(check.timestamp);
+        return Number.isFinite(time) && time >= cutoff &&
+          time <= Date.now() &&
+          typeof check[component] === "boolean";
+      });
+
+      if (!relevant.length) return null;
+
+      const online = relevant.filter(check => check[component]).length;
+
+      return {
+        percentage: (online / relevant.length) * 100,
+        total: relevant.length
+      };
+    }
+
+    function percentageText(result) {
+      if (!result) return "Not available";
+      return result.percentage.toFixed(2) + "%";
+    }
+
+    function renderOverall(checks, hours, percentageId, countId) {
+      const result = checks.length
+        ? checks.map(check => ({
+            ...check,
+            overall: check.website && check.api && check.bot
+          }))
+        : [];
+
+      const uptime = calculateUptime(result, "overall", hours);
+
+      document.getElementById(percentageId).textContent =
+        percentageText(uptime);
+
+      document.getElementById(countId).textContent =
+        uptime ? uptime.total + " monitoring checks" : "No checks recorded yet";
+    }
+
+    function renderComponentHistory(checks, elementId, component) {
+      const periods = [
+        { label: "24 hours", hours: 24 },
+        { label: "7 days", hours: 168 },
+        { label: "30 days", hours: 720 }
+      ];
+
+      document.getElementById(elementId).innerHTML =
+        periods.map(period => {
+          const result = calculateUptime(checks, component, period.hours);
+
+          return `
+            <div class="history-period">
+              <span>${period.label}</span>
+              <strong>${percentageText(result)}</strong>
+            </div>
+          `;
+        }).join("");
+    }
+
+    function safeDate(value) {
+      const date = new Date(value);
+
+      if (!Number.isFinite(date.getTime())) {
+        return "Unknown date";
+      }
+
+      return date.toLocaleString();
+    }
+
+    function renderIncidents(incidents) {
+      const container = document.getElementById("incidentList");
+
+      if (!Array.isArray(incidents) || incidents.length === 0) {
+        container.innerHTML =
+          '<div class="empty-history">No incidents have been recorded.</div>';
+        return;
+      }
+
+      container.innerHTML = incidents.slice().reverse().map(incident => {
+        const component = String(incident.component || "Unknown");
+        const resolved = Boolean(incident.resolved_at);
+
+        return `
+          <article class="incident">
+            <strong>${component.charAt(0).toUpperCase() + component.slice(1)} — 
+              <span class="${resolved ? "incident-resolved" : "incident-open"}">
+                ${resolved ? "Resolved" : "Ongoing"}
+              </span>
+            </strong>
+            <p>Started: ${safeDate(incident.started_at)}</p>
+            <p>${resolved
+              ? "Resolved: " + safeDate(incident.resolved_at)
+              : "This incident has not yet been marked as resolved."}</p>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function loadHistory() {
+      try {
+        const response = await fetch(
+          HISTORY_URL + "?t=" + Date.now(),
+          { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+          throw new Error("History file unavailable");
+        }
+
+        const history = await response.json();
+        const checks = Array.isArray(history.checks) ? history.checks : [];
+
+        renderOverall(checks, 24, "overall24", "checks24");
+        renderOverall(checks, 168, "overall7", "checks7");
+        renderOverall(checks, 720, "overall30", "checks30");
+
+        renderComponentHistory(checks, "websiteHistory", "website");
+        renderComponentHistory(checks, "apiHistory", "api");
+        renderComponentHistory(checks, "botHistory", "bot");
+
+        renderIncidents(history.incidents || []);
+      } catch (error) {
+        console.error("Jurukai history error:", error);
+
+        ["overall24", "overall7", "overall30"].forEach(id => {
+          document.getElementById(id).textContent = "Unavailable";
+        });
+
+        document.getElementById("incidentList").innerHTML =
+          '<div class="empty-history">Monitoring history is currently unavailable.</div>';
+      }
+    }
+
+    async function checkStatus() {
+      try {
+        const response = await fetch(API_URL, {
+          cache: "no-store",
+          signal: AbortSignal.timeout(10000)
+        });
+
+        if (!response.ok) {
+          throw new Error("Status API returned an error.");
+        }
+
+        const data = await response.json();
+
+        if (data.service !== "Jurukai") {
+          throw new Error("Unexpected status response.");
+        }
+
+        setComponent("apiComponent", "apiState", "online", "Operational");
+
+        const online =
+          data.status === "online" && data.bot_ready === true;
+
+        setComponent(
+          "botComponent",
+          "botState",
+          online ? "online" : "offline",
+          online ? "Operational" : "Disconnected"
+        );
+
+        document.getElementById("statusIndicator").className =
+          "status-indicator " + (online ? "online" : "offline");
+
+        document.getElementById("statusText").textContent =
+          online ? "All systems operational" : "Service disruption";
+
+        document.getElementById("mainStatus").textContent =
+          online ? "Jurukai is online." : "Jurukai is offline.";
+
+        document.getElementById("statusDescription").textContent =
+          online
+            ? "The API is responding and the Discord bot is connected."
+            : "The API is responding, but the bot is not reporting a ready Discord connection.";
+
+        document.getElementById("guildCount").textContent =
+          data.guilds ?? "Unknown";
+
+        document.getElementById("latency").textContent =
+          Number.isFinite(data.latency_ms) && data.latency_ms >= 0
+            ? data.latency_ms + " ms"
+            : "Waiting for heartbeat";
+
+        document.getElementById("uptime").textContent =
+          formatUptime(data.uptime_seconds);
+
+        document.getElementById("lastChecked").textContent =
+          "Last checked: " + new Date().toLocaleTimeString();
+
+      } catch (error) {
+        showOffline();
+        console.error("Jurukai status check:", error);
+      }
+    }
+
+    checkStatus();
+    loadHistory();
+
+    setInterval(checkStatus, 30000);
+    setInterval(loadHistory, 300000);
+  </script>
 </body>
 </html>
