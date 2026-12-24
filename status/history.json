@@ -131,6 +131,12 @@
       "website": true,
       "api": true,
       "bot": true
+    },
+    {
+      "timestamp": "2026-12-24T21:45:33.771496Z",
+      "website": true,
+      "api": true,
+      "bot": false
     }
   ],
   "incidents": [
@@ -143,6 +149,11 @@
       "component": "bot",
       "started_at": "2026-12-24T02:41:51.766400Z",
       "resolved_at": "2026-12-24T09:29:18.139331Z"
+    },
+    {
+      "component": "bot",
+      "started_at": "2026-12-24T21:45:33.771496Z",
+      "resolved_at": null
     }
   ]
 }
