@@ -119,18 +119,24 @@
       "website": true,
       "api": false,
       "bot": false
+    },
+    {
+      "timestamp": "2026-12-24T09:29:18.139331Z",
+      "website": true,
+      "api": true,
+      "bot": true
     }
   ],
   "incidents": [
     {
       "component": "api",
       "started_at": "2026-12-24T02:41:51.766400Z",
-      "resolved_at": null
+      "resolved_at": "2026-12-24T09:29:18.139331Z"
     },
     {
       "component": "bot",
       "started_at": "2026-12-24T02:41:51.766400Z",
-      "resolved_at": null
+      "resolved_at": "2026-12-24T09:29:18.139331Z"
     }
   ]
 }
