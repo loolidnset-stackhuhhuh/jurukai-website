@@ -245,6 +245,12 @@
       "website": true,
       "api": true,
       "bot": false
+    },
+    {
+      "timestamp": "2026-12-29T16:00:32.795685Z",
+      "website": true,
+      "api": false,
+      "bot": false
     }
   ],
   "incidents": [
@@ -261,6 +267,11 @@
     {
       "component": "bot",
       "started_at": "2026-12-24T21:45:33.771496Z",
+      "resolved_at": null
+    },
+    {
+      "component": "api",
+      "started_at": "2026-12-29T16:00:32.795685Z",
       "resolved_at": null
     }
   ]
