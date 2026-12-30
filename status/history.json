@@ -257,6 +257,12 @@
       "website": true,
       "api": false,
       "bot": false
+    },
+    {
+      "timestamp": "2026-12-30T02:45:37.938722Z",
+      "website": true,
+      "api": false,
+      "bot": false
     }
   ],
   "incidents": [
